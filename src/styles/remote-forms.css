@@ -1,0 +1,354 @@
+.remote-card {
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 8px;
+  background: #1d1f23;
+}
+
+.remote-card h2 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+}
+
+.remote-action-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.remote-action-grid button,
+.remote-card select {
+  min-height: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 8px;
+  color: #f4f6f8;
+  background: #202224;
+  font-size: 0.95rem;
+  font-weight: 900;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.remote-action-grid button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 0 12px;
+  line-height: 1;
+}
+
+.remote-action-grid button svg {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+}
+
+.remote-action-grid button span {
+  min-width: 0;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.remote-card select {
+  width: 100%;
+  padding: 0 38px 0 14px;
+}
+
+.remote-action-grid button.primary {
+  color: #06130e;
+  background: #77e7ba;
+}
+
+.remote-action-grid button:hover {
+  border-color: rgba(119, 231, 186, 0.58);
+  background: #2b2e32;
+  transform: translateY(-1px);
+}
+
+.remote-action-grid button.primary:hover {
+  color: #06130e;
+  background: #8df0c8;
+}
+
+.remote-action-grid button:disabled {
+  border-color: rgba(255, 255, 255, 0.09);
+  color: #7e8790;
+  background: #25282c;
+  opacity: 0.58;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.remote-action-grid button:disabled:hover {
+  border-color: rgba(255, 255, 255, 0.09);
+  color: #7e8790;
+  background: #25282c;
+}
+
+.remote-action-grid button:active {
+  transform: translateY(0);
+}
+
+.remote-action-grid button.danger {
+  border-color: rgba(245, 142, 112, 0.42);
+  color: #ffd7ce;
+}
+
+.remote-action-grid button.danger:hover {
+  border-color: rgba(245, 142, 112, 0.68);
+  color: #ffe7df;
+  background: rgba(245, 142, 112, 0.12);
+}
+
+.remote-action-grid button.cancelling,
+.upload-file-row button.cancelling {
+  border-color: rgba(255, 202, 131, 0.48);
+  color: #ffe2bd;
+  background: rgba(255, 202, 131, 0.1);
+}
+
+.remote-range {
+  display: grid;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.remote-range span,
+.remote-provider-row span,
+.remote-stat span {
+  color: #9aa1a9;
+  font-size: 0.76rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.remote-range input {
+  width: 100%;
+  accent-color: #77e7ba;
+}
+
+.remote-range input[type="range"] {
+  min-height: 44px;
+  margin: 0;
+}
+
+.remote-field-stack {
+  display: grid;
+  gap: 7px;
+  margin-top: 10px;
+  min-width: 0;
+}
+
+.remote-field-stack span,
+.remote-toggle span,
+.remote-ai-note,
+.remote-error {
+  color: #9aa1a9;
+  font-size: 0.76rem;
+  font-weight: 900;
+}
+
+.remote-field-stack span,
+.remote-toggle span {
+  text-transform: uppercase;
+}
+
+.remote-field-stack textarea,
+.remote-field-stack input,
+.remote-field-stack select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 8px;
+  color: #f4f6f8;
+  background: #202224;
+  font: inherit;
+}
+
+.remote-field-stack textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.song-context-fields {
+  display: grid;
+  grid-column: 1 / -1;
+  gap: 8px;
+  min-width: 0;
+}
+
+.song-context-field {
+  margin-top: 0;
+}
+
+.song-context-note {
+  margin: 0;
+}
+
+.song-context-track-grid {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.remote-ai-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.remote-ai-summary span {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  min-height: 52px;
+  padding: 9px;
+  border: 1px solid rgba(119, 231, 186, 0.16);
+  border-radius: 8px;
+  background: rgba(119, 231, 186, 0.055);
+}
+
+.remote-ai-summary em {
+  overflow: hidden;
+  color: #9aa1a9;
+  font-size: 0.64rem;
+  font-style: normal;
+  font-weight: 950;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.remote-ai-summary strong {
+  overflow: hidden;
+  color: #f4f6f8;
+  font-size: 0.95rem;
+  font-weight: 950;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.remote-ai-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.remote-ai-toggle-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.remote-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 10px;
+}
+
+.remote-toggle input {
+  width: 18px;
+  height: 18px;
+  accent-color: #77e7ba;
+}
+
+.remote-ai-toggle-grid .remote-toggle {
+  min-width: 0;
+  min-height: 44px;
+  margin-top: 0;
+  padding: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.remote-ai-settings {
+  margin-top: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.remote-ai-settings summary {
+  display: grid;
+  gap: 3px;
+  min-height: 48px;
+  padding: 10px 12px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.remote-ai-settings summary::-webkit-details-marker {
+  display: none;
+}
+
+.remote-ai-settings summary span {
+  color: #f4f6f8;
+  font-size: 0.8rem;
+  font-weight: 950;
+}
+
+.remote-ai-settings summary em {
+  color: #9aa1a9;
+  font-size: 0.72rem;
+  font-style: normal;
+  line-height: 1.3;
+}
+
+.remote-ai-settings[open] {
+  padding-bottom: 10px;
+}
+
+.remote-ai-settings[open] .remote-ai-grid {
+  margin: 0 10px;
+}
+
+.remote-upload-session {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.remote-upload-session h3 {
+  margin: 0;
+  color: #f4f6f8;
+  font-size: 0.86rem;
+  font-weight: 950;
+}
+
+.remote-source-select {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+
+.remote-style-field {
+  margin-top: 0;
+}
+
+.remote-ai-note,
+.remote-error {
+  margin: 10px 0 0;
+  line-height: 1.35;
+  text-transform: none;
+}
+
+.remote-error {
+  color: #ffb8aa;
+}
+
+.remote-ai-note.warning-note {
+  color: #f3c969;
+}

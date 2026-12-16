@@ -1,0 +1,193 @@
+[
+  {
+    "event": "load",
+    "advanceMs": 0,
+    "decks": [
+      {
+        "deck": 1,
+        "fader": 0,
+        "track": { "artist": "DJ Test", "title": "Track A", "isPlaying": false }
+      },
+      {
+        "deck": 2,
+        "fader": 0,
+        "track": { "artist": "DJ Test", "title": "Track B", "isPlaying": false }
+      }
+    ]
+  },
+  {
+    "event": "play-a",
+    "advanceMs": 100,
+    "decks": [
+      {
+        "deck": 1,
+        "fader": 1,
+        "isOnAir": true,
+        "track": {
+          "artist": "DJ Test",
+          "title": "Track A",
+          "isPlaying": true,
+          "progressMs": 1000
+        }
+      },
+      {
+        "deck": 2,
+        "fader": 0,
+        "track": { "artist": "DJ Test", "title": "Track B", "isPlaying": false }
+      }
+    ],
+    "expectCurrent": "Track A"
+  },
+  {
+    "event": "cue-b",
+    "advanceMs": 100,
+    "decks": [
+      {
+        "deck": 1,
+        "fader": 1,
+        "isOnAir": true,
+        "track": {
+          "artist": "DJ Test",
+          "title": "Track A",
+          "isPlaying": true,
+          "progressMs": 2000
+        }
+      },
+      {
+        "deck": 2,
+        "fader": 0,
+        "track": {
+          "artist": "DJ Test",
+          "title": "Track B",
+          "isPlaying": true,
+          "progressMs": 4000
+        }
+      }
+    ],
+    "expectCurrent": "Track A"
+  },
+  {
+    "event": "crossfade-a",
+    "advanceMs": 100,
+    "decks": [
+      {
+        "deck": 1,
+        "fader": 0.7,
+        "isOnAir": true,
+        "track": {
+          "artist": "DJ Test",
+          "title": "Track A",
+          "isPlaying": true,
+          "progressMs": 3000
+        }
+      },
+      {
+        "deck": 2,
+        "fader": 0.3,
+        "isOnAir": true,
+        "track": {
+          "artist": "DJ Test",
+          "title": "Track B",
+          "isPlaying": true,
+          "progressMs": 5000
+        }
+      }
+    ],
+    "expectCurrent": "Track A",
+    "expectAudibleDecks": 2
+  },
+  {
+    "event": "crossfade-b",
+    "advanceMs": 100,
+    "decks": [
+      {
+        "deck": 1,
+        "fader": 0.2,
+        "isOnAir": true,
+        "track": {
+          "artist": "DJ Test",
+          "title": "Track A",
+          "isPlaying": true,
+          "progressMs": 4000
+        }
+      },
+      {
+        "deck": 2,
+        "fader": 0.8,
+        "isOnAir": true,
+        "track": {
+          "artist": "DJ Test",
+          "title": "Track B",
+          "isPlaying": true,
+          "progressMs": 6000
+        }
+      }
+    ],
+    "expectCurrent": "Track B",
+    "expectAudibleDecks": 2
+  },
+  {
+    "event": "backspin",
+    "advanceMs": 100,
+    "decks": [
+      {
+        "deck": 1,
+        "fader": 0,
+        "track": { "artist": "DJ Test", "title": "Track A", "isPlaying": false }
+      },
+      {
+        "deck": 2,
+        "fader": 1,
+        "isOnAir": true,
+        "track": {
+          "artist": "DJ Test",
+          "title": "Track B",
+          "isPlaying": true,
+          "progressMs": 2000
+        }
+      }
+    ],
+    "expectCurrent": "Track B"
+  },
+  {
+    "event": "stop",
+    "advanceMs": 100,
+    "decks": [
+      {
+        "deck": 1,
+        "fader": 0,
+        "track": { "artist": "DJ Test", "title": "Track A", "isPlaying": false }
+      },
+      {
+        "deck": 2,
+        "fader": 0,
+        "track": { "artist": "DJ Test", "title": "Track B", "isPlaying": false }
+      }
+    ],
+    "expectCurrent": "Track B"
+  },
+  {
+    "event": "disconnect",
+    "advanceMs": 16000,
+    "expectConnected": false
+  },
+  {
+    "event": "reconnect",
+    "advanceMs": 100,
+    "decks": [
+      {
+        "deck": 2,
+        "fader": 1,
+        "isOnAir": true,
+        "track": {
+          "artist": "DJ Test",
+          "title": "Track B",
+          "isPlaying": true,
+          "progressMs": 3000
+        }
+      }
+    ],
+    "expectConnected": true,
+    "expectCurrent": "Track B"
+  }
+]

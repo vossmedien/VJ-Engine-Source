@@ -1,0 +1,345 @@
+.language-picker {
+  display: grid;
+  gap: 5px;
+  min-width: 118px;
+}
+
+.language-picker span {
+  color: #9aa1a9;
+  font-size: 0.68rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.language-picker select {
+  min-height: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  color: #f4f6f8;
+  background: #202224;
+}
+
+.scheduler-panel {
+  grid-area: scheduler;
+  min-width: 0;
+  padding: 16px;
+}
+
+.scheduler-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 88px;
+  min-height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  color: #d9dee5;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 0.76rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.scheduler-status-locked {
+  color: #07140e;
+  background: #77e7ba;
+}
+
+.scheduler-status-fallback {
+  color: #191100;
+  background: #f3c969;
+}
+
+.scheduler-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.scheduler-metric {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    "icon label"
+    "icon value";
+  align-items: center;
+  gap: 3px 9px;
+  min-height: 62px;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.scheduler-metric span {
+  grid-area: icon;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: #77e7ba;
+  background: rgba(119, 231, 186, 0.1);
+}
+
+.scheduler-metric em {
+  grid-area: label;
+  color: #9aa1a9;
+  font-size: 0.72rem;
+  font-style: normal;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.scheduler-metric strong {
+  grid-area: value;
+  color: #f4f6f8;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.scheduler-countdown {
+  height: 6px;
+  margin: -4px 0 14px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.scheduler-countdown i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: #77e7ba;
+  transform-origin: left center;
+  transition: transform 180ms ease;
+}
+
+.scheduler-controls {
+  display: grid;
+  gap: 12px;
+}
+
+.toggle-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #d9dee5;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.toggle-control input {
+  width: 17px;
+  height: 17px;
+  accent-color: #77e7ba;
+}
+
+.toggle-control span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.segmented-control {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.segmented-control button {
+  min-height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 8px;
+  color: #f4f6f8;
+  background: #202224;
+  font-size: 0.82rem;
+  font-weight: 900;
+}
+
+.segmented-control button.selected {
+  border-color: transparent;
+  color: #06130e;
+  background: #77e7ba;
+}
+
+.scheduler-range {
+  display: grid;
+  grid-template-columns: 130px minmax(96px, 1fr) 38px;
+  gap: 10px;
+  align-items: center;
+  color: #d9dee5;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.scheduler-range span {
+  color: #9aa1a9;
+  text-transform: uppercase;
+}
+
+.scheduler-range input {
+  width: 100%;
+  accent-color: #77e7ba;
+}
+
+.scheduler-range strong {
+  text-align: right;
+}
+
+.scheduler-bands {
+  display: grid;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.uniform-meter {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 9px;
+  align-items: center;
+}
+
+.uniform-meter span {
+  color: #9aa1a9;
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.uniform-meter i {
+  display: block;
+  width: 100%;
+  height: 7px;
+  transform-origin: left center;
+  border-radius: 999px;
+  background: #f3c969;
+}
+
+.video-layer {
+  transition: opacity var(--vj-crossfade-ms, 360ms) ease-in-out;
+}
+
+.video-layer video {
+  filter: brightness(var(--vj-brightness, 1)) saturate(var(--vj-saturation, 1))
+    contrast(var(--vj-contrast, 1)) hue-rotate(var(--vj-hue, 0deg));
+  transform: scale(var(--vj-video-scale, 1));
+  transform-origin: 50% 50%;
+  transition:
+    opacity var(--vj-loop-blend-ms, 260ms) linear,
+    filter 86ms linear,
+    transform 78ms ease-out;
+  will-change: opacity, filter, transform;
+}
+
+.output-stage .video-layer video {
+  filter: none;
+  transform: none;
+  transition: opacity var(--vj-loop-blend-ms, 260ms) linear;
+  will-change: opacity;
+}
+
+.output-stage .stage-effect-overlay,
+.output-stage .stage-beat-overlay {
+  display: none;
+}
+
+.stage-effect-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(119, 231, 186, var(--vj-low-glow, 0)),
+      transparent 34%,
+      rgba(101, 183, 255, var(--vj-mid-glow, 0)) 68%,
+      rgba(245, 142, 112, var(--vj-high-glow, 0))
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, var(--vj-scanline, 0)) 0,
+      rgba(255, 255, 255, var(--vj-scanline, 0)) 1px,
+      transparent 1px,
+      transparent 9px
+    );
+  mix-blend-mode: screen;
+  opacity: var(--vj-overlay-opacity, 0);
+}
+
+.stage-beat-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(119, 231, 186, calc(var(--vj-low, 0) * 0.18)) 0,
+      transparent 24%,
+      transparent 76%,
+      rgba(245, 142, 112, calc(var(--vj-high, 0) * 0.18)) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(255, 255, 255, calc(var(--vj-beat, 0) * 0.05)) 0,
+      transparent 20%,
+      transparent 82%,
+      rgba(101, 183, 255, calc(var(--vj-mid, 0) * 0.13)) 100%
+    );
+  mix-blend-mode: screen;
+  opacity: var(--vj-beat-opacity, 0);
+  transition:
+    opacity 72ms linear,
+    background 96ms ease-out;
+}
+
+.stage-blackout {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: #000;
+  opacity: 0;
+  transition: opacity 160ms linear;
+}
+
+.blackout-active .stage-blackout {
+  opacity: 1;
+}
+
+.scheduler-fallback .stage-effect-overlay {
+  opacity: var(--vj-fallback-opacity, 0);
+}
+
+.scheduler-fallback .stage-beat-overlay {
+  opacity: calc(var(--vj-beat-opacity, 0) * 0.7);
+}
+
+@media (max-width: 1100px) {
+  .scheduler-panel {
+    grid-area: scheduler;
+  }
+}
+
+@media (max-width: 760px) {
+  .language-picker {
+    width: 100%;
+  }
+
+  .scheduler-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .scheduler-range {
+    grid-template-columns: 1fr;
+  }
+
+  .scheduler-range strong {
+    text-align: left;
+  }
+}

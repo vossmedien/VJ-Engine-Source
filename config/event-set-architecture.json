@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "layerOrder": ["contracts", "domain", "application", "infrastructure", "ui"],
+  "layers": {
+    "contracts": ["electron/eventSetContracts.ts"],
+    "domain": [
+      "electron/eventSetDomain.ts",
+      "electron/eventSetPlaylistOrder.ts"
+    ],
+    "application": [
+      "electron/eventSetApplicationContracts.ts",
+      "electron/eventSetRuntime.ts",
+      "electron/eventSetRuntimeStatus.ts",
+      "electron/mainEventSetPlayback.ts",
+      "electron/trackSourceContracts.ts",
+      "electron/trackSourceSelection.ts"
+    ],
+    "infrastructure": [
+      "electron/eventSetDatabase.ts",
+      "electron/eventSetDatabaseReconciliation.ts",
+      "electron/eventSetDatabaseSchema.ts",
+      "electron/eventSetDatabaseWrites.ts",
+      "electron/eventSetIpc.ts",
+      "electron/eventSetPreparationAssets.ts",
+      "electron/eventSetPreparationModels.ts",
+      "electron/eventSetPreparationMutations.ts",
+      "electron/eventSetPreparationPool.ts",
+      "electron/eventSetPreparationQueue.ts",
+      "electron/eventSetPreparationReadiness.ts",
+      "electron/eventSetPreparationStore.ts",
+      "electron/eventSetVisualAssets.ts",
+      "electron/mainEventSetCoordinator.ts",
+      "electron/mainEventSetRuntime.ts",
+      "electron/mainTrackSourceRuntime.ts",
+      "electron/remoteEventSetApi.ts",
+      "electron/sqliteMigrationBackup.ts",
+      "electron/trackSourceCoordinator.ts"
+    ],
+    "ui": [
+      "src/components/EventSetPanel.tsx",
+      "src/components/EventSetPanelSections.tsx",
+      "src/components/RemoteEventSetPanel.tsx",
+      "src/components/RemoteEventSetPanelSections.tsx",
+      "src/components/eventSetMessages.ts",
+      "src/components/useEventSetPanelController.ts",
+      "src/components/useRemoteEventSetController.ts"
+    ]
+  }
+}

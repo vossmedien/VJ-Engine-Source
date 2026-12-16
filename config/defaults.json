@@ -1,0 +1,60 @@
+{
+  "appName": "VJ Engine",
+  "runtime": {
+    "dataDir": "./data",
+    "cacheDir": "./data/cache",
+    "logsDir": "./data/logs",
+    "tempDir": "./data/temp"
+  },
+  "providers": {
+    "youtube": {
+      "enabled": false,
+      "isolated": true
+    },
+    "pexels": {
+      "enabled": false,
+      "apiKeyEnv": "PEXELS_API_KEY"
+    },
+    "pixabay": {
+      "enabled": false,
+      "apiKeyEnv": "PIXABAY_API_KEY"
+    },
+    "localFolder": {
+      "enabled": true,
+      "paths": ["./data/local"]
+    }
+  },
+  "curator": {
+    "style": "open+real-video",
+    "targetCount": 8,
+    "maxDownloads": 4,
+    "perQueryLimit": 5,
+    "cacheQuotaMb": 1024,
+    "negativeKeywords": [
+      "tutorial",
+      "reaction",
+      "podcast",
+      "lyrics",
+      "interview",
+      "news",
+      "meme",
+      "commercial",
+      "free stock",
+      "pexels",
+      "pixabay",
+      "royalty free",
+      "stock footage",
+      "stock video"
+    ]
+  },
+  "renderer": {
+    "defaultOutput": "windowed",
+    "targetFps": 60
+  },
+  "worker": {
+    "ffmpeg": "/opt/homebrew/bin/ffmpeg",
+    "ffprobe": "/opt/homebrew/bin/ffprobe",
+    "ytDlp": "/opt/homebrew/bin/yt-dlp",
+    "proxyMaxWidth": 1280
+  }
+}

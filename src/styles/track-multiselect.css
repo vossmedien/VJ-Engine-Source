@@ -1,0 +1,227 @@
+.track-multi-select {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid rgba(125, 211, 252, 0.2);
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.46);
+}
+
+.track-multi-select-heading,
+.track-multi-select-heading span,
+.track-multi-select-actions,
+.track-choice-search,
+.track-selected-chips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.track-multi-select-heading {
+  justify-content: space-between;
+}
+
+.track-multi-select-heading span {
+  color: #e0f2fe;
+  font-weight: 850;
+}
+
+.track-multi-select > p,
+.track-link-limit {
+  margin: 0;
+  color: #aeb7c3;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.track-multi-select-actions,
+.track-selected-chips {
+  flex-wrap: wrap;
+}
+
+.track-multi-select-actions button,
+.track-selected-chips button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 8px;
+  padding: 0 10px;
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.track-selected-chips button {
+  max-width: 100%;
+  border-color: rgba(125, 211, 252, 0.3);
+  color: #dff7ff;
+}
+
+.track-selected-chips button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.track-no-assignment {
+  padding: 9px 10px;
+  border: 1px dashed rgba(148, 163, 184, 0.26);
+  border-radius: 8px;
+  color: #94a3b8;
+  font-size: 0.8rem;
+}
+
+.track-choice-search {
+  min-height: 38px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 8px;
+  padding: 0 10px;
+  color: #94a3b8;
+  background: rgba(2, 6, 23, 0.42);
+}
+
+.track-choice-search input {
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  outline: 0;
+  color: #f8fafc;
+  background: transparent;
+}
+
+.track-choice-list {
+  display: grid;
+  max-height: 238px;
+  overflow: auto;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 8px;
+}
+
+.track-choice-list > label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  min-height: 52px;
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+  cursor: pointer;
+}
+
+.track-choice-list > label:last-child {
+  border-bottom: 0;
+}
+
+.track-choice-list .track-choice-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.track-choice-list strong,
+.track-choice-list small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.delete-dialog .track-choice-list strong {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: 0.86rem;
+  line-height: 1.2;
+}
+
+.track-choice-list .track-choice-artist {
+  color: #94a3b8;
+  font-size: 0.72rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.track-choice-list em {
+  color: #7dd3fc;
+  font-size: 0.66rem;
+  font-style: normal;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.track-choice-list > p {
+  margin: 0;
+  padding: 12px;
+  color: #94a3b8;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 720px) {
+  .track-multi-select-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+}
+
+.track-link-editor-dialog {
+  width: min(720px, calc(100vw - 28px));
+  max-height: min(820px, calc(100vh - 28px));
+  overflow: auto;
+}
+
+.track-link-editor-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.track-link-editor-heading p {
+  margin: 4px 0 0;
+  color: #94a3b8;
+}
+
+.track-link-editor-heading > button {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+}
+
+.track-readonly-links {
+  display: grid;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid rgba(167, 139, 250, 0.22);
+  border-radius: 9px;
+  background: rgba(109, 40, 217, 0.08);
+}
+
+.track-readonly-links span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #c4b5fd;
+  font-size: 0.75rem;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.track-readonly-links strong {
+  color: #e2e8f0;
+  font-size: 0.82rem;
+}
+
+.track-link-editor-loading {
+  display: grid;
+  min-height: 180px;
+  place-items: center;
+}
+
+@media (max-width: 720px) {
+  .remote-track-link-editor {
+    width: calc(100vw - 16px);
+    max-height: calc(100vh - 16px);
+  }
+}

@@ -1,0 +1,27 @@
+.control-toast-layer {
+  position: fixed;
+  z-index: 40;
+  top: 18px;
+  right: 18px;
+  width: min(390px, calc(100vw - 36px));
+  pointer-events: none;
+}
+
+.control-toast-layer .operations-feedback {
+  margin: 0;
+}
+
+.control-toast-layer .operations-alert {
+  pointer-events: auto;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.32);
+}
+
+@media (max-width: 760px) {
+  .control-toast-layer {
+    top: 12px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+  }
+}

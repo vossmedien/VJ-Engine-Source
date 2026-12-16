@@ -1,0 +1,274 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://playlist-curator.vossmedien.de/contracts/vj-event-sets-v1.schema.json",
+  "title": "Playlist Curator VJ Event Sets v1",
+  "type": "object",
+  "$defs": {
+    "ProviderRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "uri"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "uri": { "type": "string", "minLength": 1, "maxLength": 300 }
+      }
+    },
+    "EventSetTrack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "position",
+        "canonicalKey",
+        "recordingMbid",
+        "isrcs",
+        "trackName",
+        "artistName",
+        "albumName",
+        "originalYear",
+        "durationMs",
+        "providerRefs",
+        "metadataProvenance"
+      ],
+      "properties": {
+        "id": { "type": "string", "format": "uuid" },
+        "position": { "type": "integer", "minimum": 0, "maximum": 499 },
+        "canonicalKey": { "type": "string", "minLength": 8, "maxLength": 200 },
+        "recordingMbid": { "type": ["string", "null"], "format": "uuid" },
+        "isrcs": {
+          "type": "array",
+          "maxItems": 20,
+          "items": { "type": "string" }
+        },
+        "trackName": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "artistName": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "albumName": { "type": ["string", "null"], "maxLength": 300 },
+        "originalYear": {
+          "type": ["integer", "null"],
+          "minimum": 1800,
+          "maximum": 2200
+        },
+        "durationMs": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "maximum": 86400000
+        },
+        "providerRefs": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "spotify": { "$ref": "#/$defs/ProviderRef" },
+            "apple": { "$ref": "#/$defs/ProviderRef" }
+          }
+        },
+        "metadataProvenance": {
+          "type": "array",
+          "maxItems": 20,
+          "items": { "type": "string", "minLength": 1, "maxLength": 80 }
+        }
+      }
+    },
+    "EventSetVersion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contractVersion",
+        "id",
+        "eventSetId",
+        "versionNumber",
+        "status",
+        "sourceType",
+        "sourceRefId",
+        "prompt",
+        "vjBrief",
+        "trackCount",
+        "contentHash",
+        "publishedAt",
+        "tracks"
+      ],
+      "properties": {
+        "contractVersion": { "const": 1 },
+        "id": { "type": "string", "format": "uuid" },
+        "eventSetId": { "type": "string", "format": "uuid" },
+        "versionNumber": { "type": "integer", "minimum": 1 },
+        "status": { "enum": ["DRAFT", "PUBLISHED"] },
+        "sourceType": { "enum": ["prompt", "category", "playlist"] },
+        "sourceRefId": { "type": ["string", "null"] },
+        "prompt": { "type": ["string", "null"], "maxLength": 800 },
+        "vjBrief": { "type": "string", "maxLength": 2000 },
+        "trackCount": { "type": "integer", "minimum": 1, "maximum": 500 },
+        "contentHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "publishedAt": { "type": ["string", "null"], "format": "date-time" },
+        "tracks": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 500,
+          "items": { "$ref": "#/$defs/EventSetTrack" }
+        }
+      }
+    },
+    "EventSetListItem": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "vjBrief",
+        "status",
+        "versionId",
+        "versionNumber",
+        "trackCount",
+        "contentHash",
+        "publishedAt",
+        "updatedAt"
+      ],
+      "properties": {
+        "id": { "type": "string", "format": "uuid" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "vjBrief": { "type": "string", "maxLength": 2000 },
+        "status": { "const": "PUBLISHED" },
+        "versionId": { "type": "string", "format": "uuid" },
+        "versionNumber": { "type": "integer", "minimum": 1 },
+        "trackCount": { "type": "integer", "minimum": 1, "maximum": 500 },
+        "contentHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "publishedAt": { "type": ["string", "null"], "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "EventSetList": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contractVersion", "eventSets", "nextCursor"],
+      "properties": {
+        "contractVersion": { "const": 1 },
+        "eventSets": {
+          "type": "array",
+          "maxItems": 100,
+          "items": { "$ref": "#/$defs/EventSetListItem" }
+        },
+        "nextCursor": { "type": ["string", "null"], "maxLength": 500 }
+      }
+    },
+    "PreparationStatus": {
+      "enum": [
+        "not_started",
+        "running",
+        "partial",
+        "ready",
+        "error",
+        "cancelled",
+        "stale"
+      ]
+    },
+    "PreparationUpdate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "versionId",
+        "deviceId",
+        "deviceName",
+        "revision",
+        "status",
+        "readyTracks",
+        "totalTracks",
+        "poolReady",
+        "poolTarget",
+        "offlineReady"
+      ],
+      "properties": {
+        "versionId": { "type": "string", "format": "uuid" },
+        "deviceId": { "type": "string", "minLength": 8, "maxLength": 128 },
+        "deviceName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "appVersion": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "revision": { "type": "integer", "minimum": 1 },
+        "status": { "$ref": "#/$defs/PreparationStatus" },
+        "readyTracks": { "type": "integer", "minimum": 0, "maximum": 500 },
+        "totalTracks": { "type": "integer", "minimum": 0, "maximum": 500 },
+        "poolReady": { "type": "integer", "minimum": 0, "maximum": 500 },
+        "poolTarget": { "type": "integer", "minimum": 1, "maximum": 500 },
+        "offlineReady": { "type": "boolean" },
+        "errorCode": { "type": ["string", "null"], "maxLength": 80 }
+      }
+    },
+    "TrackPreparationBatch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["versionId", "deviceId", "revision", "tracks"],
+      "properties": {
+        "versionId": { "type": "string", "format": "uuid" },
+        "deviceId": { "type": "string", "minLength": 8, "maxLength": 128 },
+        "revision": { "type": "integer", "minimum": 1 },
+        "tracks": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "trackId",
+              "linkedVisualCount",
+              "targetVisualCount",
+              "status",
+              "sourceKinds"
+            ],
+            "properties": {
+              "trackId": { "type": "string", "format": "uuid" },
+              "linkedVisualCount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 1000
+              },
+              "targetVisualCount": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 20
+              },
+              "status": { "$ref": "#/$defs/PreparationStatus" },
+              "sourceKinds": {
+                "type": "array",
+                "maxItems": 20,
+                "items": {
+                  "enum": [
+                    "library",
+                    "local",
+                    "youtube",
+                    "pexels",
+                    "pixabay",
+                    "upload",
+                    "ai-google",
+                    "pool"
+                  ]
+                }
+              },
+              "errorCode": { "type": ["string", "null"], "maxLength": 80 }
+            }
+          }
+        }
+      }
+    },
+    "SpotifyPlaybackCommand": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["action", "eventSetId", "versionId"],
+          "properties": {
+            "action": { "const": "start-set" },
+            "eventSetId": { "type": "string", "format": "uuid" },
+            "versionId": { "type": "string", "format": "uuid" },
+            "deviceId": { "type": "string", "minLength": 1, "maxLength": 128 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["action"],
+          "properties": {
+            "action": { "enum": ["pause", "resume", "next", "previous"] },
+            "deviceId": { "type": "string", "minLength": 1, "maxLength": 128 }
+          }
+        }
+      ]
+    }
+  }
+}

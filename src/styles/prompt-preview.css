@@ -1,0 +1,62 @@
+.prompt-preview {
+  grid-column: 1 / -1;
+  min-width: 0;
+  border: 1px solid rgba(119, 231, 186, 0.14);
+  border-radius: 8px;
+  background: rgba(119, 231, 186, 0.045);
+}
+
+.prompt-preview summary {
+  display: grid;
+  gap: 3px;
+  min-height: 46px;
+  padding: 10px 12px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.prompt-preview summary::-webkit-details-marker {
+  display: none;
+}
+
+.prompt-preview summary span {
+  color: #f4f6f8;
+  font-size: 0.8rem;
+  font-weight: 950;
+}
+
+.prompt-preview summary em {
+  overflow: hidden;
+  color: #9aa1a9;
+  font-size: 0.7rem;
+  font-style: normal;
+  font-weight: 850;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.prompt-preview-items {
+  display: grid;
+  gap: 8px;
+  padding: 0 12px 12px;
+}
+
+.prompt-preview-items section {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.prompt-preview-items strong {
+  color: #77e7ba;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+}
+
+.prompt-preview-items p {
+  margin: 0;
+  color: #dce2e8;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}

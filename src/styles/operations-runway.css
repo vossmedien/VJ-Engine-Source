@@ -1,0 +1,102 @@
+.operations-runway {
+  position: relative;
+  display: block;
+}
+
+.operations-runway-tabs,
+.operations-runway-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 8px;
+}
+
+.operations-runway-actions {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.operations-runway-action-slot {
+  position: relative;
+  min-width: 0;
+  pointer-events: none;
+}
+
+.operations-runway-card {
+  position: relative;
+  height: 100%;
+}
+
+.operations-runway-card.has-cancel {
+  padding-right: 50px;
+}
+
+.operations-runway-cancel {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 32px;
+  max-width: 34px;
+  padding: 0 8px;
+  overflow: hidden;
+  border: 1px solid rgba(245, 142, 112, 0.42);
+  border-radius: 8px;
+  color: #ffd7ce;
+  background: #202224;
+  pointer-events: auto;
+  white-space: nowrap;
+  transition:
+    max-width 160ms ease,
+    border-color 160ms ease,
+    background 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.operations-runway-cancel span {
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.operations-runway-cancel:hover:not(:disabled),
+.operations-runway-cancel:focus-visible {
+  max-width: 128px;
+  border-color: rgba(245, 142, 112, 0.68);
+  color: #ffe7df;
+  background: rgba(245, 142, 112, 0.14);
+  transform: translateY(-1px);
+}
+
+.operations-runway-cancel:hover:not(:disabled) span,
+.operations-runway-cancel:focus-visible span {
+  opacity: 1;
+}
+
+.operations-runway-cancel.cancelling {
+  max-width: 128px;
+  border-color: rgba(255, 202, 131, 0.48);
+  color: #ffe2bd;
+  background: rgba(255, 202, 131, 0.1);
+}
+
+.operations-runway-cancel.cancelling span {
+  opacity: 1;
+}
+
+.operations-runway-cancel:disabled {
+  cursor: not-allowed;
+  opacity: 0.72;
+  transform: none;
+}
+
+@media (max-width: 760px) {
+  .operations-runway-tabs,
+  .operations-runway-actions {
+    grid-template-columns: 1fr;
+  }
+}

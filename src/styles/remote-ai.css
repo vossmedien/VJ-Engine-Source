@@ -1,0 +1,248 @@
+.remote-ai-job-card {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.remote-ai-job-card.active {
+  border-color: rgba(119, 231, 186, 0.34);
+  background: rgba(119, 231, 186, 0.075);
+}
+
+.remote-ai-job-card.error {
+  border-color: rgba(255, 184, 170, 0.32);
+}
+
+.remote-ai-job-main {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.remote-ai-job-main span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #9aa1a9;
+  font-size: 0.68rem;
+  font-weight: 950;
+  text-transform: uppercase;
+}
+
+.remote-ai-job-main strong {
+  overflow: hidden;
+  color: #f4f6f8;
+  font-size: 0.88rem;
+  font-weight: 950;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.remote-ai-job-main em {
+  color: #77e7ba;
+  font-size: 0.74rem;
+  font-style: normal;
+  font-weight: 900;
+}
+
+.remote-ai-job-card.cancelled .remote-ai-job-main em,
+.remote-ai-job-card.error .remote-ai-job-main em {
+  color: #ffb8aa;
+}
+
+.remote-ai-job-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.remote-ai-job-meta span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  padding: 7px;
+  border-radius: 7px;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.remote-ai-job-meta em {
+  overflow: hidden;
+  color: #9aa1a9;
+  font-size: 0.6rem;
+  font-style: normal;
+  font-weight: 950;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.remote-ai-job-meta strong {
+  overflow: hidden;
+  color: #f4f6f8;
+  font-size: 0.78rem;
+  font-weight: 950;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.remote-ai-reference-images {
+  display: grid;
+  gap: 9px;
+  margin-top: 10px;
+}
+
+.remote-card-heading.compact {
+  align-items: start;
+  gap: 10px;
+}
+
+.remote-card-heading.compact h3 {
+  margin: 0;
+  color: #f4f6f8;
+  font-size: 0.86rem;
+}
+
+.remote-card-heading.compact p {
+  margin: 3px 0 0;
+  color: #9aa1a9;
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
+.ai-budget-summary {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.ai-budget-summary-main,
+.ai-budget-summary-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ai-budget-summary-main span,
+.ai-budget-summary-grid em {
+  color: #9aa1a9;
+  font-size: 0.68rem;
+  font-style: normal;
+  font-weight: 950;
+  text-transform: uppercase;
+}
+
+.ai-budget-summary-main strong {
+  color: #f4f6f8;
+  font-size: 0.9rem;
+  font-weight: 950;
+}
+
+.ai-budget-bar {
+  overflow: hidden;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.ai-budget-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #77e7ba, #ffcf5c);
+}
+
+.ai-budget-summary-grid {
+  gap: 8px;
+}
+
+.ai-budget-summary-grid span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ai-budget-summary-grid strong {
+  overflow: hidden;
+  color: #f4f6f8;
+  font-size: 0.78rem;
+  font-weight: 950;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ai-budget-provider-block {
+  display: grid;
+  gap: 3px;
+  padding: 9px;
+  border: 1px solid rgba(243, 201, 105, 0.32);
+  border-radius: 8px;
+  background: rgba(243, 201, 105, 0.09);
+  color: #f3c969;
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
+.ai-budget-provider-block strong {
+  color: #ffe09a;
+  font-size: 0.72rem;
+  font-weight: 950;
+  text-transform: uppercase;
+}
+
+.ai-budget-provider-block a {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 6px;
+  min-height: 30px;
+  margin-top: 4px;
+  color: #ffe09a;
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.remote-reference-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.remote-reference-strip button {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.035);
+  color: #dce2e8;
+}
+
+.remote-reference-strip button.selected {
+  border-color: rgba(119, 231, 186, 0.54);
+  background: rgba(119, 231, 186, 0.11);
+}
+
+.remote-reference-strip img {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.remote-reference-strip span {
+  overflow: hidden;
+  font-size: 0.68rem;
+  font-weight: 850;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

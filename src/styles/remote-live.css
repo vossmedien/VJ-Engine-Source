@@ -1,0 +1,327 @@
+.remote-live-stack {
+  display: grid;
+  gap: 12px;
+}
+
+.remote-live-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.remote-live-heading h2 {
+  margin: 0;
+}
+
+.remote-live-heading span {
+  overflow: hidden;
+  max-width: 180px;
+  color: #9aa1a9;
+  font-size: 0.7rem;
+  font-weight: 950;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.remote-live-primary-actions {
+  margin: 0 0 10px;
+}
+
+.remote-live-output-control {
+  grid-template-columns: 1fr;
+  margin-bottom: 8px;
+}
+
+.remote-live-transport {
+  position: relative;
+  z-index: 1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.remote-live-overview {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.remote-live-overview-item {
+  min-width: 0;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 8px;
+  padding: 9px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.remote-live-overview-item.ok {
+  border-color: rgba(119, 231, 186, 0.28);
+}
+
+.remote-live-overview-item.warn {
+  border-color: rgba(255, 207, 107, 0.36);
+}
+
+.remote-live-overview-item span,
+.remote-live-overview-item strong {
+  display: block;
+  min-width: 0;
+}
+
+.remote-live-overview-item span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.remote-live-overview-item span {
+  color: #9aa1a9;
+  font-size: 0.62rem;
+  font-weight: 950;
+  text-transform: uppercase;
+}
+
+.remote-live-overview-item strong {
+  margin-top: 4px;
+  color: #f4f6f8;
+  font-size: 0.74rem;
+  font-weight: 950;
+  line-height: 1.16;
+  overflow-wrap: anywhere;
+}
+
+.remote-live-primary-actions button {
+  min-height: 52px;
+}
+
+.remote-live-secondary-actions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.remote-live-secondary-actions button {
+  min-height: 44px;
+  font-size: 0.82rem;
+}
+
+.remote-live-danger-zone {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px;
+  border: 1px solid rgba(255, 116, 116, 0.24);
+  border-radius: 8px;
+  background: rgba(255, 116, 116, 0.055);
+}
+
+.remote-live-danger-zone > span {
+  color: #ffb8aa;
+  font-size: 0.66rem;
+  font-weight: 950;
+  text-transform: uppercase;
+}
+
+.remote-live-clock-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.remote-live-sync-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.remote-live-countdown-card,
+.remote-live-autoplay-card,
+.remote-live-audio-card {
+  min-width: 0;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.remote-live-countdown-card,
+.remote-live-autoplay-card {
+  display: grid;
+  gap: 7px;
+  min-height: 92px;
+  padding: 10px;
+}
+
+.remote-live-countdown-card span,
+.remote-live-autoplay-card span,
+.remote-live-audio-card span {
+  color: #9aa1a9;
+  font-size: 0.66rem;
+  font-weight: 950;
+  text-transform: uppercase;
+}
+
+.remote-live-countdown-card strong,
+.remote-live-autoplay-card strong {
+  min-width: 0;
+  color: #f4f6f8;
+  font-size: 0.95rem;
+  font-weight: 950;
+  line-height: 1.18;
+  overflow-wrap: anywhere;
+}
+
+.remote-live-countdown-card .remote-countdown {
+  align-self: end;
+}
+
+.remote-live-autoplay-action {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.remote-live-autoplay-action button {
+  min-height: 44px;
+  font-size: 0.78rem;
+}
+
+.remote-live-audio-card {
+  display: grid;
+  gap: 10px;
+  margin: 10px 0;
+  padding: 10px;
+}
+
+.remote-live-audio-card h3,
+.remote-live-audio-card p {
+  margin: 0;
+}
+
+.remote-live-audio-card h3 {
+  color: #f4f6f8;
+  font-size: 0.86rem;
+  font-weight: 950;
+}
+
+.remote-live-audio-card p {
+  color: #9aa1a9;
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
+.remote-live-audio-card .remote-field-stack {
+  margin-top: 0;
+}
+
+.remote-live-audio-help {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid rgba(255, 207, 107, 0.32);
+  border-radius: 8px;
+  background: rgba(255, 207, 107, 0.075);
+}
+
+.remote-live-audio-help strong {
+  color: #ffe2bd;
+  font-size: 0.82rem;
+  font-weight: 950;
+}
+
+.remote-live-audio-help p {
+  color: #d7c4a5;
+}
+
+.remote-live-audio-help-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.remote-live-audio-help-actions button {
+  min-height: 44px;
+  border: 1px solid rgba(255, 207, 107, 0.26);
+  border-radius: 8px;
+  color: #ffe2bd;
+  background: rgba(255, 207, 107, 0.08);
+  font-size: 0.76rem;
+  font-weight: 950;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    transform 160ms ease;
+}
+
+.remote-live-audio-help-actions button:hover {
+  border-color: rgba(255, 207, 107, 0.52);
+  background: rgba(255, 207, 107, 0.13);
+  transform: translateY(-1px);
+}
+
+.remote-live-audio-help-actions button:disabled {
+  cursor: progress;
+  opacity: 0.58;
+  transform: none;
+}
+
+@media (max-width: 420px) {
+  .remote-live-audio-help-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+.remote-live-tuning h2 {
+  margin-bottom: 6px;
+}
+
+.remote-scheduler-interval {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 16px;
+  color: #b8bec7;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.remote-offset-nudges {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.remote-offset-nudges button {
+  min-height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 8px;
+  color: #f4f6f8;
+  background: #202224;
+  font-size: 0.8rem;
+  font-weight: 950;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    transform 160ms ease;
+}
+
+.remote-offset-nudges button:hover {
+  border-color: rgba(119, 231, 186, 0.58);
+  background: #2b2e32;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 520px) {
+  .remote-live-heading {
+    grid-template-columns: 1fr;
+  }
+
+  .remote-live-heading span {
+    max-width: none;
+  }
+
+  .remote-live-clock-stats,
+  .remote-live-sync-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .remote-live-overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

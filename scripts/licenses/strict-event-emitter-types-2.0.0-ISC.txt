@@ -1,0 +1,24 @@
+strict-event-emitter-types 2.0.0
+
+Published package metadata
+- author: Brian Terlson
+- repository: https://github.com/bterlson/typed-event-emitter
+- SPDX license expression: ISC
+
+The published 2.0.0 package contains no separate license-text file. The
+following is the unmodified standard ISC permission and warranty text. It is
+included to preserve the declared license for distributed dependencies; it is
+not presented as a publisher-provided copyright notice.
+
+ISC License
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY
+AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
+LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
+OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+PERFORMANCE OF THIS SOFTWARE.

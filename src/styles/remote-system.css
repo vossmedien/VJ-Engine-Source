@@ -1,0 +1,263 @@
+.remote-system-stack {
+  display: grid;
+  gap: 12px;
+}
+
+.remote-system-card {
+  display: grid;
+  gap: 10px;
+}
+
+.remote-system-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 42px;
+  min-height: 26px;
+  padding: 0 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  color: #cfd5dc;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 0.68rem;
+  font-weight: 950;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.remote-system-pill-ok {
+  color: #a9f5ce;
+  border-color: rgba(119, 231, 186, 0.32);
+  background: rgba(119, 231, 186, 0.08);
+}
+
+.remote-system-pill-warn {
+  color: #ffe2bd;
+  border-color: rgba(255, 202, 131, 0.34);
+  background: rgba(255, 202, 131, 0.08);
+}
+
+.remote-system-provider-list {
+  display: grid;
+  gap: 8px;
+}
+
+.remote-system-language,
+.remote-system-display {
+  display: grid;
+  gap: 7px;
+}
+
+.remote-system-language span,
+.remote-system-display span {
+  color: #9aa1a9;
+  font-size: 0.68rem;
+  font-weight: 950;
+  text-transform: uppercase;
+}
+
+.remote-system-language select,
+.remote-system-display select {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 38px 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 8px;
+  color: #f4f6f8;
+  background: #202224;
+  font-size: 0.92rem;
+  font-weight: 900;
+}
+
+.remote-system-provider-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  min-height: 50px;
+  padding: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.remote-system-provider-row span {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.remote-system-provider-row strong,
+.remote-system-provider-row em {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.remote-system-provider-row strong {
+  color: #f4f6f8;
+  font-size: 0.88rem;
+}
+
+.remote-system-provider-row em {
+  color: #9aa1a9;
+  font-size: 0.68rem;
+  font-style: normal;
+  font-weight: 950;
+  text-transform: uppercase;
+}
+
+.remote-system-provider-row input {
+  width: 22px;
+  height: 22px;
+  accent-color: #77e7ba;
+}
+
+.remote-system-mode-actions {
+  margin-top: 2px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.remote-system-action-list {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid rgba(119, 231, 186, 0.16);
+  border-radius: 8px;
+  background: rgba(119, 231, 186, 0.055);
+}
+
+.remote-system-action-list > span {
+  color: #9aa1a9;
+  font-size: 0.68rem;
+  font-weight: 950;
+  text-transform: uppercase;
+}
+
+.remote-system-action-item {
+  display: grid;
+  gap: 8px;
+  padding: 9px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.remote-system-action-item.warn {
+  border: 1px solid rgba(255, 202, 131, 0.26);
+}
+
+.remote-system-action-item.error {
+  border: 1px solid rgba(255, 116, 116, 0.3);
+}
+
+.remote-system-action-item p,
+.remote-system-action-ok {
+  margin: 0;
+  color: #d9dee4;
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.remote-system-action-item button {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid rgba(119, 231, 186, 0.34);
+  border-radius: 8px;
+  color: #06120d;
+  background: #77e7ba;
+  font-size: 0.78rem;
+  font-weight: 950;
+  text-transform: uppercase;
+}
+
+.remote-system-action-item button:disabled {
+  color: #9aa1a9;
+  border-color: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.remote-worker-errors {
+  display: grid;
+  gap: 8px;
+}
+
+.remote-worker-error-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.remote-worker-error-list {
+  display: grid;
+  gap: 7px;
+}
+
+.remote-worker-error-list article {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.remote-worker-error-list strong,
+.remote-worker-error-list span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.remote-worker-error-list strong {
+  color: #f4f6f8;
+  font-size: 0.76rem;
+  font-weight: 950;
+}
+
+.remote-worker-error-list span {
+  color: #9aa1a9;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.remote-worker-error-list p,
+.remote-worker-error-empty,
+.remote-worker-error-notice,
+.remote-worker-error-error {
+  margin: 0;
+  color: #d9dee4;
+  font-size: 0.76rem;
+  font-weight: 800;
+  line-height: 1.32;
+}
+
+.remote-worker-error-notice {
+  color: #a9f5ce;
+}
+
+.remote-worker-error-error {
+  color: #ffb7aa;
+}
+
+.remote-system-stack .remote-operations-card {
+  display: grid;
+  gap: 10px;
+}
+
+.remote-system-stack .operation-activity-row {
+  min-height: 52px;
+}
+
+@media (max-width: 430px) {
+  .remote-system-mode-actions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .remote-system-mode-actions button {
+    min-height: 44px;
+    padding: 0 5px;
+    font-size: 0.7rem;
+  }
+}

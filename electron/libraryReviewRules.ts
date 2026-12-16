@@ -1,0 +1,46 @@
+export const unusableYoutubeTitleKeywords = [
+  "behind the scenes",
+  "flash warning",
+  "flashing disco lights",
+  "flashing lights",
+  "how i record",
+  "interview",
+  "best transition",
+  "dance video vol",
+  "industrial dance video",
+  "laser grid",
+  "light for dance floors",
+  "lighting control",
+  "lyric video",
+  "madrix",
+  "official audio",
+  "perfect audio at live music shows",
+  "podcast",
+  "psytrance | dark techno",
+  "reaction",
+  "trippy strobe lights",
+  "tutorial",
+] as const;
+
+export const unsupportedSpatialVideoTitleKeywords = [
+  "360 video",
+  "360 video vr",
+  "360 vr",
+  "360° video",
+  "virtual reality video",
+] as const;
+
+export const reviewTagLabels = [
+  "needs-review",
+  "off-theme",
+  "slideshow-montage",
+  "static",
+  "stock-footage",
+  "stock-video",
+  "test-pattern",
+  "text-heavy-risk",
+  "too-dark",
+  "unsupported-spatial-video",
+  "visualizer-strobe",
+  "watermark-risk",
+] as const;

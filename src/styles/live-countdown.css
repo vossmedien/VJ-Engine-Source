@@ -1,0 +1,158 @@
+.live-countdown {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 14px;
+  align-items: center;
+  min-height: 46px;
+  margin-top: 12px;
+  padding: 10px 12px 14px;
+  overflow: hidden;
+  border: 1px solid rgba(119, 231, 186, 0.22);
+  border-radius: 8px;
+  background: rgba(119, 231, 186, 0.055);
+}
+
+.live-countdown.is-paused {
+  border-color: rgba(245, 142, 112, 0.28);
+  background: rgba(245, 142, 112, 0.055);
+}
+
+.live-countdown-main {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.live-countdown span {
+  color: #9aa1a9;
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.live-countdown strong {
+  color: #f4f6f8;
+  font-size: 1rem;
+  line-height: 1.1;
+  text-align: left;
+  white-space: normal;
+}
+
+.live-countdown-actions {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.live-countdown button {
+  min-height: 30px;
+  width: auto;
+  padding: 0 11px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 8px;
+  color: #f4f6f8;
+  background: #202224;
+  font-size: 0.76rem;
+  font-weight: 950;
+  white-space: nowrap;
+  transition:
+    background 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.live-countdown button:hover {
+  border-color: rgba(119, 231, 186, 0.58);
+  background: #2b2e32;
+  transform: translateY(-1px);
+}
+
+.live-countdown button.primary,
+.live-countdown button.active {
+  border-color: rgba(119, 231, 186, 0.66);
+  color: #06130e;
+  background: #77e7ba;
+}
+
+.live-countdown button.primary:hover,
+.live-countdown button.active:hover {
+  border-color: rgba(141, 240, 200, 0.82);
+  color: #06130e;
+  background: #8df0c8;
+}
+
+.live-countdown button:active {
+  transform: translateY(0);
+}
+
+.live-countdown i {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: block;
+  height: 4px;
+  background: #77e7ba;
+  transform-origin: left center;
+  transition: transform 180ms ease;
+}
+
+.live-offset-control {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.live-output-controls {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.live-output-display {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.live-output-display span {
+  color: #9aa1a9;
+  font-size: 0.74rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.live-output-display select {
+  min-height: 44px;
+  min-width: 0;
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  color: #f4f6f8;
+  background: #202224;
+}
+
+@media (max-width: 720px) {
+  .live-countdown {
+    grid-template-columns: 1fr;
+  }
+
+  .live-countdown-actions {
+    justify-content: stretch;
+  }
+
+  .live-countdown button {
+    flex: 1;
+  }
+
+  .live-output-controls {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Playlist Curator VJ API",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/vj/v1/event-sets": {
+      "get": {
+        "security": [{ "deviceBearer": ["event-sets:read"] }],
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": { "type": "integer", "minimum": 1, "maximum": 100 }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": { "type": "string", "maxLength": 500 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Published immutable Event Sets",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./vj-event-sets-v1.schema.json#/$defs/EventSetList"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/vj/v1/event-sets/{id}": {
+      "get": {
+        "security": [{ "deviceBearer": ["event-sets:read"] }],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "schema": { "type": "string", "format": "uuid" }
+          },
+          {
+            "name": "If-None-Match",
+            "in": "header",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Immutable Event Set version",
+            "headers": { "ETag": { "schema": { "type": "string" } } },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "./vj-event-sets-v1.schema.json#/$defs/EventSetVersion"
+                }
+              }
+            }
+          },
+          "304": { "description": "Version not modified" },
+          "409": { "description": "Version is not published" }
+        }
+      }
+    },
+    "/api/vj/v1/event-sets/{id}/preparation": {
+      "put": {
+        "security": [{ "deviceBearer": ["event-preparations:write"] }],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./vj-event-sets-v1.schema.json#/$defs/PreparationUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Preparation status stored idempotently" }
+        }
+      }
+    },
+    "/api/vj/v1/event-sets/{id}/preparation/tracks": {
+      "patch": {
+        "security": [{ "deviceBearer": ["event-preparations:write"] }],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string", "format": "uuid" }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": { "type": "string", "minLength": 12, "maxLength": 160 }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./vj-event-sets-v1.schema.json#/$defs/TrackPreparationBatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Track states stored or replayed" },
+          "409": { "description": "Revision or idempotency conflict" }
+        }
+      }
+    },
+    "/api/vj/v1/spotify/live": {
+      "get": {
+        "security": [{ "deviceBearer": ["spotify-live:read"] }],
+        "responses": {
+          "200": { "description": "Private server-side Spotify live state" }
+        }
+      }
+    },
+    "/api/vj/v1/spotify/playback": {
+      "post": {
+        "security": [{ "deviceBearer": ["spotify-playback:control"] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "./vj-event-sets-v1.schema.json#/$defs/SpotifyPlaybackCommand"
+              }
+            }
+          }
+        },
+        "responses": { "204": { "description": "Playback command accepted" } }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "deviceBearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "opaque"
+      }
+    }
+  }
+}

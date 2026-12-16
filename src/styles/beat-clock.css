@@ -1,0 +1,125 @@
+.audio-controls {
+  grid-template-columns: minmax(180px, 0.9fr) minmax(180px, 1fr) auto;
+}
+
+.audio-source-summary {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.audio-source-summary span {
+  color: #9aa1a9;
+  font-size: 0.76rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.audio-source-summary strong {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  min-width: 0;
+  overflow: hidden;
+  color: #f4f6f8;
+  font-size: 0.9rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.audio-refresh-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 8px;
+  color: #f4f6f8;
+  background: #202224;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.audio-refresh-button:hover {
+  border-color: rgba(119, 231, 186, 0.45);
+  color: #07140e;
+  background: #77e7ba;
+}
+
+.beat-permission-callout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  margin-top: 14px;
+  padding: 14px;
+  border: 1px solid rgba(255, 207, 107, 0.28);
+  border-radius: 8px;
+  background: rgba(255, 207, 107, 0.07);
+}
+
+.beat-permission-callout strong {
+  color: #ffe2bd;
+  font-size: 0.9rem;
+  font-weight: 950;
+}
+
+.beat-permission-callout p {
+  max-width: 72ch;
+  margin: 6px 0 0;
+  color: #d7c4a5;
+  font-size: 0.84rem;
+  line-height: 1.42;
+}
+
+.beat-callout-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.beat-callout-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 11px;
+  border: 1px solid rgba(255, 207, 107, 0.28);
+  border-radius: 8px;
+  color: #ffe2bd;
+  background: rgba(255, 207, 107, 0.08);
+  font-size: 0.76rem;
+  font-weight: 950;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    transform 160ms ease;
+}
+
+.beat-callout-actions button:hover {
+  border-color: rgba(255, 207, 107, 0.55);
+  background: rgba(255, 207, 107, 0.13);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 980px) {
+  .audio-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .beat-permission-callout {
+    grid-template-columns: 1fr;
+  }
+
+  .beat-callout-actions {
+    justify-content: stretch;
+  }
+
+  .beat-callout-actions button {
+    flex: 1 1 150px;
+  }
+}

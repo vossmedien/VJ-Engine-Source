@@ -1,0 +1,78 @@
+.autopilot-set-progress {
+  display: grid;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid rgba(145, 186, 255, 0.22);
+  border-radius: 8px;
+  background: rgba(145, 186, 255, 0.055);
+}
+
+.autopilot-set-progress-heading {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.autopilot-set-progress-heading strong {
+  color: #f4f6f8;
+  font-size: 0.86rem;
+  font-weight: 950;
+}
+
+.autopilot-set-progress-heading span {
+  color: #b8c0c8;
+  font-size: 0.74rem;
+  line-height: 1.35;
+}
+
+.autopilot-set-progress-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.autopilot-set-progress-grid span {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.autopilot-set-progress-grid em,
+.autopilot-set-progress-grid strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.autopilot-set-progress-grid em {
+  color: #9aa1a9;
+  font-size: 0.62rem;
+  font-style: normal;
+  font-weight: 950;
+  text-transform: uppercase;
+}
+
+.autopilot-set-progress-grid strong {
+  color: #f4f6f8;
+  font-size: 0.9rem;
+  font-weight: 950;
+}
+
+.autopilot-set-progress-grid i {
+  display: block;
+  width: 100%;
+  height: 5px;
+  transform-origin: left center;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #77e7ba, #91baff);
+}
+
+@media (max-width: 720px) {
+  .autopilot-set-progress-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

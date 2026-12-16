@@ -1,0 +1,187 @@
+.live-cockpit-overview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.live-cockpit-track {
+  display: grid;
+  grid-template-columns: minmax(84px, 0.82fr) minmax(0, 1.18fr);
+  gap: 8px 10px;
+  align-content: start;
+  min-width: 0;
+  min-height: 124px;
+  padding: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(119, 231, 186, 0.3);
+  border-radius: 8px;
+  background:
+    linear-gradient(145deg, rgba(119, 231, 186, 0.09), transparent 72%),
+    rgba(255, 255, 255, 0.025);
+}
+
+.live-cockpit-track.cue {
+  border-color: rgba(243, 201, 105, 0.34);
+  background:
+    linear-gradient(145deg, rgba(243, 201, 105, 0.1), transparent 72%),
+    rgba(255, 255, 255, 0.025);
+}
+
+.live-cockpit-track-label,
+.live-cockpit-track em,
+.live-cockpit-status dt,
+.live-cockpit-transition em {
+  color: #9aa1a9;
+  font-size: 0.7rem;
+  font-style: normal;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.live-cockpit-track-label {
+  grid-column: 1 / -1;
+  color: #77e7ba;
+  letter-spacing: 0.04em;
+}
+
+.live-cockpit-track.cue .live-cockpit-track-label {
+  color: #f3c969;
+}
+
+.live-cockpit-track-thumb {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 7px;
+  color: #718079;
+  background: rgba(8, 11, 12, 0.82);
+}
+
+.live-cockpit-track-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.live-cockpit-track-copy {
+  display: grid;
+  gap: 7px;
+  align-content: center;
+  min-width: 0;
+}
+
+.live-cockpit-track-copy strong {
+  display: -webkit-box;
+  min-width: 0;
+  overflow: hidden;
+  color: #f4f6f8;
+  font-size: 0.92rem;
+  line-height: 1.2;
+  white-space: normal;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.live-cockpit-track-copy em {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.live-cockpit-transition {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 7px 14px;
+  align-items: center;
+  padding: 8px 10px 10px;
+  border: 1px solid rgba(119, 231, 186, 0.18);
+  border-radius: 8px;
+  background: rgba(119, 231, 186, 0.04);
+}
+
+.live-cockpit-transition > span {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.live-cockpit-transition > span:last-of-type {
+  text-align: right;
+}
+
+.live-cockpit-transition strong {
+  overflow: hidden;
+  color: #f4f6f8;
+  font-size: 0.84rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.live-cockpit-transition > i {
+  grid-column: 1 / -1;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.live-cockpit-transition > i > b {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: #77e7ba;
+  transform-origin: left center;
+  transition: transform 180ms ease;
+}
+
+.live-cockpit-status {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+  gap: 6px;
+  margin: 0;
+}
+
+.live-cockpit-status > div {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  padding: 7px 8px;
+  border-left: 3px solid #5f686d;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.live-cockpit-status > div[data-tone="ok"] {
+  border-left-color: #77e7ba;
+}
+
+.live-cockpit-status > div[data-tone="warn"] {
+  border-left-color: #f3c969;
+}
+
+.live-cockpit-status dd {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  color: #f4f6f8;
+  font-size: 0.77rem;
+  font-weight: 850;
+  line-height: 1.16;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+@media (max-width: 760px) {
+  .live-cockpit-overview,
+  .live-cockpit-status {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

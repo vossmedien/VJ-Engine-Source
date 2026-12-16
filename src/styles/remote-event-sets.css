@@ -1,0 +1,234 @@
+.remote-event-sets {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.remote-event-set-header,
+.remote-event-set-actions,
+.remote-event-set-select,
+.remote-event-set-transport,
+.remote-event-set-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.remote-event-set-header {
+  justify-content: space-between;
+}
+
+.remote-event-set-header h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.remote-event-set-header span {
+  padding: 5px 8px;
+  border-radius: 6px;
+  color: #b8bec7;
+  background: #292c31;
+  font-size: 0.7rem;
+  font-weight: 900;
+}
+
+.remote-event-set-header span.ready {
+  color: #06130e;
+  background: #77e7ba;
+}
+
+.remote-event-set-actions button,
+.remote-event-set-select button,
+.remote-event-set-prep button,
+.remote-event-set-progress button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid rgba(119, 231, 186, 0.32);
+  border-radius: 7px;
+  color: #07140e;
+  background: #77e7ba;
+  font-weight: 900;
+}
+
+.remote-event-set-select label,
+.remote-event-set-prep label,
+.remote-event-set-progress label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.remote-event-set-select label {
+  flex: 1;
+}
+
+.remote-event-set-select span,
+.remote-event-set-prep label > span,
+.remote-event-set-progress label > span,
+.remote-event-set-tracks span {
+  color: #9aa1a9;
+  font-size: 0.7rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.remote-event-set-select select,
+.remote-event-set-prep input[type="number"] {
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 7px;
+  color: #f4f6f8;
+  background: #202328;
+}
+
+.remote-event-set-select select {
+  padding: 0 10px;
+}
+
+.remote-event-set-prep input[type="number"] {
+  padding: 0 8px;
+}
+
+.remote-event-set-mode {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 8px;
+  background: #202328;
+}
+
+.remote-event-set-mode button {
+  min-height: 38px;
+  border: 0;
+  border-radius: 6px;
+  color: #b8bec7;
+  background: transparent;
+  font-weight: 900;
+}
+
+.remote-event-set-mode button.active {
+  color: #06130e;
+  background: #77e7ba;
+}
+
+.remote-event-set-tracks {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.remote-event-set-tracks > div {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 8px;
+  background: #1d1f23;
+}
+
+.remote-event-set-tracks strong,
+.remote-event-set-tracks small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.remote-event-set-tracks small {
+  color: #b8bec7;
+}
+
+.remote-event-set-transport {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.remote-event-set-transport button {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 7px;
+  color: #f4f6f8;
+  background: #25282d;
+}
+
+.remote-event-set-prep {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  align-items: end;
+}
+
+.remote-event-set-check {
+  grid-template-columns: 20px 1fr;
+  align-items: center;
+  min-height: 44px;
+}
+
+.remote-event-set-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: #77e7ba;
+}
+
+.remote-event-set-prep button,
+.remote-event-set-progress strong {
+  grid-column: 1 / -1;
+}
+
+.remote-event-set-progress {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.remote-event-set-progress progress {
+  width: 100%;
+  accent-color: #77e7ba;
+}
+
+.remote-event-set-progress strong {
+  color: #77e7ba;
+  font-size: 0.78rem;
+}
+
+.remote-event-set-warning,
+.remote-event-set-error {
+  margin: 0;
+  padding: 9px 10px;
+  border-radius: 7px;
+  color: #f7d083;
+  background: rgba(174, 121, 27, 0.18);
+  font-size: 0.8rem;
+}
+
+.remote-event-set-error {
+  color: #ffdede;
+  background: rgba(143, 47, 53, 0.44);
+}
+
+.remote-event-sets button:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+@media (max-width: 420px) {
+  .remote-event-set-select {
+    align-items: end;
+  }
+
+  .remote-event-set-tracks,
+  .remote-event-set-prep,
+  .remote-event-set-progress {
+    grid-template-columns: 1fr;
+  }
+}

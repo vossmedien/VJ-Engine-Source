@@ -1,0 +1,16 @@
+.rail-button strong {
+  color: #77e7ba;
+  font-size: 1.08rem;
+  line-height: 1;
+}
+
+.rail-button.selected {
+  color: #06130e;
+  border-color: transparent;
+  background: #77e7ba;
+}
+
+.rail-button.selected strong,
+.rail-button.selected span {
+  color: #06130e;
+}

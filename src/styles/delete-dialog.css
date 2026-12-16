@@ -1,0 +1,76 @@
+.delete-dialog-backdrop {
+  position: fixed;
+  z-index: 80;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(5, 6, 8, 0.72);
+}
+
+.delete-dialog {
+  display: grid;
+  gap: 12px;
+  width: min(460px, 100%);
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  background: #191b1f;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.42);
+}
+
+.delete-dialog h2,
+.delete-dialog p {
+  margin: 0;
+}
+
+.delete-dialog h2 {
+  color: #f4f6f8;
+  font-size: 1.05rem;
+}
+
+.delete-dialog p {
+  color: #aeb5be;
+  line-height: 1.45;
+}
+
+.delete-dialog strong {
+  overflow: hidden;
+  padding: 9px 10px;
+  border-radius: 8px;
+  color: #f4f6f8;
+  background: rgba(255, 255, 255, 0.055);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.delete-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.delete-dialog-actions button {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  color: #f4f6f8;
+  background: #24272c;
+  font-weight: 900;
+}
+
+.delete-dialog-actions button:hover {
+  border-color: rgba(119, 231, 186, 0.52);
+  background: rgba(119, 231, 186, 0.12);
+}
+
+.delete-dialog-actions button.danger {
+  border-color: rgba(245, 142, 112, 0.48);
+  color: #ffe1d9;
+}
+
+.delete-dialog-actions button.danger:hover {
+  background: rgba(245, 142, 112, 0.16);
+}

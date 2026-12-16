@@ -1,0 +1,118 @@
+.remote-list {
+  display: grid;
+}
+
+.remote-provider-row,
+.remote-stat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 38px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.remote-list > .remote-provider-row:last-child,
+.remote-list > .remote-stat:last-child {
+  border-bottom: 0;
+}
+
+.remote-clock-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.remote-clock-stats .remote-stat {
+  min-height: 42px;
+  padding: 8px 0;
+}
+
+.remote-countdown {
+  height: 6px;
+  margin: -2px 0 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.remote-countdown i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: #77e7ba;
+  transform-origin: left center;
+  transition: transform 180ms ease;
+}
+
+.remote-ops-list {
+  display: grid;
+  gap: 8px;
+}
+
+.remote-ops-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 40px;
+  gap: 10px;
+  align-items: center;
+  min-height: 58px;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.035);
+}
+
+.remote-ops-main {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.remote-ops-main strong,
+.remote-ops-main span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.remote-ops-main strong {
+  color: #f4f6f8;
+  font-size: 0.9rem;
+}
+
+.remote-ops-main span {
+  color: #9aa1a9;
+  font-size: 0.73rem;
+  font-weight: 900;
+}
+
+.remote-ops-row button {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(245, 142, 112, 0.42);
+  border-radius: 8px;
+  color: #ffd7ce;
+  background: #202224;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.remote-ops-row button:hover {
+  border-color: rgba(245, 142, 112, 0.68);
+  color: #ffe7df;
+  background: rgba(245, 142, 112, 0.12);
+  transform: translateY(-1px);
+}
+
+.remote-ops-row button:disabled {
+  opacity: 0.62;
+  cursor: not-allowed;
+  transform: none;
+}

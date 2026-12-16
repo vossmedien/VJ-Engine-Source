@@ -1,0 +1,9 @@
+[project]
+name = "vj-engine-worker"
+version = "0.1.0"
+description = "Local worker process for VJ Engine ingest and analysis jobs."
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
