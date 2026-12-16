@@ -96,7 +96,7 @@ h2 {
 
 .app-shell {
   min-height: 100vh;
-  padding: 20px 24px;
+  padding: clamp(20px, 2.25vw, 32px);
   background:
     linear-gradient(140deg, rgba(119, 231, 186, 0.08), transparent 36%),
     linear-gradient(320deg, rgba(245, 142, 112, 0.08), transparent 42%), #0e0f10;
@@ -109,7 +109,7 @@ h2 {
 
 .control-surface {
   position: relative;
-  width: min(1440px, 100%);
+  width: min(1480px, 100%);
   margin: 0 auto;
 }
 
@@ -117,8 +117,8 @@ h2 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 14px;
+  gap: 28px;
+  margin-bottom: 20px;
 }
 
 .header-actions {
@@ -147,7 +147,7 @@ h2 {
     "rail hardening scheduler"
     "rail beat scheduler"
     "rail logs logs";
-  gap: 16px;
+  gap: 20px;
   align-items: start;
 }
 
@@ -172,8 +172,8 @@ h2 {
 .command-rail {
   grid-area: rail;
   display: grid;
-  gap: 10px;
-  padding: 10px;
+  gap: 12px;
+  padding: 12px;
   position: sticky;
   top: 28px;
 }
@@ -181,19 +181,19 @@ h2 {
 .preview-panel {
   grid-area: preview;
   min-width: 0;
-  padding: 14px;
+  padding: 18px;
 }
 
 .queue-panel {
   grid-area: queue;
   min-width: 0;
-  padding: 14px;
+  padding: 18px;
 }
 
 .library-panel {
   grid-area: library;
   min-width: 0;
-  padding: 16px;
+  padding: 20px;
 }
 
 .layer-panel {

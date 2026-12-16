@@ -1,14 +1,14 @@
 .workspace-shell {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 14px;
+  gap: 20px;
   align-items: start;
 }
 
 .workspace-sidebar {
   position: static;
   display: grid;
-  gap: 10px;
+  gap: 12px;
   min-width: 0;
 }
 
@@ -23,9 +23,9 @@
 .workspace-nav {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 8px;
+  gap: 10px;
   overflow-x: auto;
-  padding-bottom: 2px;
+  padding: 2px 2px 4px;
 }
 
 .workspace-tab {
@@ -34,8 +34,8 @@
   gap: 8px;
   align-items: center;
   min-width: 0;
-  min-height: 50px;
-  padding: 8px 10px;
+  min-height: 58px;
+  padding: 10px 12px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 8px;
   color: #d9dee5;
@@ -154,7 +154,7 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 14px;
+  margin-bottom: 18px;
 }
 
 .workspace-heading h2 {
@@ -279,7 +279,7 @@
 }
 
 .workspace-shell[data-active-workspace="live"] .player-grid {
-  grid-template-columns: 82px minmax(500px, 1.2fr) minmax(390px, 0.8fr);
+  grid-template-columns: 96px minmax(500px, 1.2fr) minmax(390px, 0.8fr);
   grid-template-areas: "rail preview queue";
   align-items: start;
 }
@@ -289,14 +289,15 @@
 }
 
 .workspace-shell[data-active-workspace="music"] .player-grid {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   grid-template-areas:
-    "rail sources sources"
-    "rail beat scheduler";
+    "sources sources"
+    "beat scheduler";
 }
 
 .workspace-shell[data-active-workspace="library"] .player-grid {
-  grid-template-columns: 92px minmax(0, 1fr);
-  grid-template-areas: "rail library";
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "library";
 }
 
 .workspace-shell[data-active-workspace="sets"] .player-grid {
@@ -309,20 +310,20 @@
 }
 
 .workspace-shell[data-active-workspace="automation"] .player-grid {
-  grid-template-columns: 92px minmax(0, 1fr);
-  grid-template-areas: "rail operations";
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "operations";
 }
 
 .workspace-shell[data-active-workspace="status"] .player-grid {
-  grid-template-columns: 92px minmax(0, 1fr);
-  grid-template-areas: "rail hardening";
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "hardening";
 }
 
 .workspace-shell[data-active-workspace="system"] .player-grid {
-  grid-template-columns: 92px minmax(0, 0.92fr) minmax(0, 1.08fr);
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   grid-template-areas:
-    "rail remote runtime"
-    "rail logs logs";
+    "remote runtime"
+    "logs logs";
 }
 
 .workspace-shell[data-active-workspace="live"] .preview-panel,
@@ -399,19 +400,14 @@
   }
 }
 
+/* The desktop Live grid needs 96 + 500 + 390 px plus two 20 px gaps. */
 @media (max-width: 1100px) {
   .workspace-nav {
     grid-template-columns: repeat(4, minmax(138px, 1fr));
   }
 
-  .workspace-main .player-grid,
-  .workspace-shell[data-active-workspace="automation"] .player-grid,
-  .workspace-shell[data-active-workspace="status"] .player-grid,
-  .workspace-shell[data-active-workspace="system"] .player-grid {
-    grid-template-columns: 82px minmax(0, 1fr);
-  }
-
   .workspace-shell[data-active-workspace="live"] .player-grid {
+    grid-template-columns: 96px minmax(0, 1fr);
     grid-template-areas:
       "rail preview"
       ". queue";
@@ -423,13 +419,12 @@
 
   .workspace-shell[data-active-workspace="music"] .player-grid {
     grid-template-areas:
-      "rail sources"
-      "rail beat"
-      "rail scheduler";
+      "sources sources"
+      "beat scheduler";
   }
 
   .workspace-shell[data-active-workspace="library"] .player-grid {
-    grid-template-areas: "rail library";
+    grid-template-areas: "library";
   }
 
   .workspace-shell[data-active-workspace="sets"] .player-grid {
@@ -438,18 +433,37 @@
   }
 
   .workspace-shell[data-active-workspace="automation"] .player-grid {
-    grid-template-areas: "rail operations";
+    grid-template-areas: "operations";
   }
 
   .workspace-shell[data-active-workspace="status"] .player-grid {
-    grid-template-areas: "rail hardening";
+    grid-template-areas: "hardening";
   }
 
   .workspace-shell[data-active-workspace="system"] .player-grid {
     grid-template-areas:
-      "rail remote"
-      "rail runtime"
-      "rail logs";
+      "remote runtime"
+      "logs logs";
+  }
+}
+
+@media (min-width: 1101px) and (max-width: 1300px) {
+  .workspace-tab {
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 6px;
+    min-height: 64px;
+    padding: 8px;
+  }
+
+  .workspace-tab span {
+    gap: 2px;
+  }
+
+  .workspace-tab strong,
+  .workspace-tab em {
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
   }
 }
 
@@ -496,7 +510,17 @@
   }
 
   .workspace-tab {
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 6px;
     min-height: 54px;
+    padding: 8px;
+  }
+
+  .workspace-tab strong,
+  .workspace-tab em {
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
   }
 
   .workspace-heading {
@@ -513,6 +537,16 @@
   .workspace-shell[data-active-workspace="status"] .player-grid,
   .workspace-shell[data-active-workspace="system"] .player-grid {
     grid-template-columns: 1fr;
+  }
+
+  .workspace-shell[data-active-workspace="live"] .player-grid,
+  .workspace-shell[data-active-workspace="library"] .player-grid,
+  .workspace-shell[data-active-workspace="music"] .player-grid,
+  .workspace-shell[data-active-workspace="sets"] .player-grid,
+  .workspace-shell[data-active-workspace="automation"] .player-grid,
+  .workspace-shell[data-active-workspace="status"] .player-grid,
+  .workspace-shell[data-active-workspace="system"] .player-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .workspace-shell[data-active-workspace="live"] .player-grid {
@@ -534,16 +568,13 @@
 
   .workspace-shell[data-active-workspace="music"] .player-grid {
     grid-template-areas:
-      "rail"
       "sources"
       "beat"
       "scheduler";
   }
 
   .workspace-shell[data-active-workspace="library"] .player-grid {
-    grid-template-areas:
-      "rail"
-      "library";
+    grid-template-areas: "library";
   }
 
   .workspace-shell[data-active-workspace="sets"] .player-grid {
@@ -552,20 +583,15 @@
   }
 
   .workspace-shell[data-active-workspace="automation"] .player-grid {
-    grid-template-areas:
-      "rail"
-      "operations";
+    grid-template-areas: "operations";
   }
 
   .workspace-shell[data-active-workspace="status"] .player-grid {
-    grid-template-areas:
-      "rail"
-      "hardening";
+    grid-template-areas: "hardening";
   }
 
   .workspace-shell[data-active-workspace="system"] .player-grid {
     grid-template-areas:
-      "rail"
       "remote"
       "runtime"
       "logs";

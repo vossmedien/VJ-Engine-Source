@@ -64,7 +64,7 @@ describe("queue list layout CSS", () => {
     const workspaceCss = fs.readFileSync(workspaceCssPath, "utf8");
 
     expect(workspaceCss).toContain(
-      "grid-template-columns: 82px minmax(500px, 1.2fr) minmax(390px, 0.8fr);",
+      "grid-template-columns: 96px minmax(500px, 1.2fr) minmax(390px, 0.8fr);",
     );
     expect(workspaceCss).toContain("container-name: live-playlist;");
     expect(queueCss).toContain("@container live-playlist (max-width: 560px)");

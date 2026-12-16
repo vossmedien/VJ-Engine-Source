@@ -11,21 +11,18 @@
   font-size: 0.8rem;
   font-weight: 900;
 }
-
 .library-toolbar {
   display: grid;
   grid-template-columns: minmax(240px, 1fr) minmax(260px, 320px);
-  gap: 10px;
-  margin-bottom: 12px;
+  gap: 12px;
+  margin-bottom: 16px;
 }
-
 .library-batch-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 12px;
+  gap: 10px;
+  margin: 0 0 16px;
 }
-
 .library-batch-actions button {
   display: inline-flex;
   align-items: center;
@@ -39,22 +36,18 @@
   font-size: 0.76rem;
   font-weight: 900;
 }
-
 .library-batch-actions button:hover:not(:disabled) {
   border-color: rgba(119, 231, 186, 0.52);
   background: rgba(119, 231, 186, 0.14);
 }
-
 .library-batch-actions button:disabled {
   opacity: 0.48;
   cursor: not-allowed;
 }
-
 .library-batch-actions strong {
   color: #77e7ba;
   font-size: 0.72rem;
 }
-
 .library-search,
 .library-sort,
 .library-folder-select {
@@ -68,16 +61,13 @@
   color: #9aa1a9;
   background: rgba(255, 255, 255, 0.04);
 }
-
 .library-search {
   grid-template-columns: 18px minmax(0, 1fr) 30px;
 }
-
 .library-sort,
 .library-folder-select {
   grid-template-columns: minmax(0, auto) minmax(0, 1fr);
 }
-
 .library-search input,
 .library-sort select,
 .library-folder-select select {
@@ -88,11 +78,9 @@
   font: inherit;
   outline: 0;
 }
-
 .library-search input::placeholder {
   color: #737a84;
 }
-
 .library-search button {
   display: inline-grid;
   place-items: center;
@@ -103,7 +91,6 @@
   color: #cfd5dc;
   background: rgba(255, 255, 255, 0.05);
 }
-
 .library-search button:hover {
   border-color: rgba(119, 231, 186, 0.42);
   color: #77e7ba;
@@ -119,15 +106,15 @@
 
 .library-layout {
   display: grid;
-  grid-template-columns: 230px minmax(0, 1fr);
-  gap: 12px;
+  grid-template-columns: 244px minmax(0, 1fr);
+  gap: 20px;
   align-items: start;
 }
 
 .library-folder-pane,
 .library-folders {
   display: grid;
-  gap: 7px;
+  gap: 8px;
 }
 
 .library-folder-actions {
@@ -140,7 +127,7 @@
 .library-folders button {
   display: grid;
   grid-template-columns: 20px minmax(0, 1fr) auto;
-  gap: 8px;
+  gap: 12px;
   align-items: center;
   min-height: 40px;
   padding: 0 10px;
@@ -206,10 +193,10 @@
 .library-clip {
   display: grid;
   grid-template-columns: 24px minmax(106px, 126px) minmax(0, 1fr) auto;
-  gap: 10px;
+  gap: 14px;
   align-items: start;
   min-height: 82px;
-  padding: 8px;
+  padding: 12px;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 8px;
   background: rgba(255, 255, 255, 0.035);
@@ -323,7 +310,7 @@
 
 .library-clip-main {
   display: grid;
-  gap: 6px;
+  gap: 8px;
   min-width: 0;
 }
 
@@ -373,13 +360,14 @@
 
 .library-clip-management {
   display: grid;
-  grid-template-columns: minmax(190px, 260px);
+  grid-template-columns: minmax(206px, 280px);
+  align-content: start;
 }
 
 .library-clip-actions {
   display: inline-flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
   justify-content: flex-end;
   max-width: 332px;
 }

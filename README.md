@@ -1,4 +1,4 @@
-# VJ Engine 0.2.0
+# VJ Engine 0.2.1
 
 [Deutsch](#deutsch) · [English](#english) · [DMG & SHA-256](https://github.com/vossmedien/VJ-Engine-Source/releases/latest)
 
